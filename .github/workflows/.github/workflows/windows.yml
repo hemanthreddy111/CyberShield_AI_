@@ -1,0 +1,23 @@
+name: Build Windows installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Set website address
+        shell: pwsh
+        run: |
+          if (-not "${{ vars.SITE_URL }}".StartsWith("https://")) { throw "Set the SITE_URL repository variable" }
+          'SITE_URL = "${{ vars.SITE_URL }}".rstrip("/")' | Set-Content agent/config.py
+      - run: pip install -r agent/requirements.txt pyinstaller==6.11.1
+      - run: pyinstaller --onefile --windowed --name CyberShield --paths agent agent/app.py
+      - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\setup.iss'
+        shell: pwsh
+      - run: gh release create v1.0.${{ github.run_number }} out/CyberShield-Setup.exe --title "CyberShield AI 1.0.${{ github.run_number }}"
+        env: { GH_TOKEN: "${{ github.token }}" }
