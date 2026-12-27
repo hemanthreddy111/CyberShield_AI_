@@ -13,8 +13,7 @@ jobs:
       - name: Set website address
         shell: pwsh
         run: |
-          if (-not "${{ vars.SITE_URL }}".StartsWith("https://")) { throw "Set the SITE_URL repository variable" }
-          'SITE_URL = "${{ vars.SITE_URL }}".rstrip("/")' | Set-Content agent/config.py
+          'SITE_URL = "https://cyber-shield-ai-jax1.vercel.app"' | Set-Content agent/config.py
       - run: pip install -r agent/requirements.txt pyinstaller==6.11.1
       - run: pyinstaller --onefile --windowed --name CyberShield --paths agent agent/app.py
       - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\setup.iss'
