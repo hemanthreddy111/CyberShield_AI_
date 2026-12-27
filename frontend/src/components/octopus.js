@@ -38,7 +38,7 @@ function arm(side, cx, cy, size, turns, z) {
 export function createOctopus(time) {
   const map = skinTexture(); map.repeat.set(3, 1);
   const skin = new THREE.MeshPhysicalMaterial({ map, bumpMap: map, bumpScale: 6, roughness: 0.4, clearcoat: 0.9, clearcoatRoughness: 0.22 });
-  const pale = new THREE.MeshPhysicalMaterial({ color: 0xc96a80, roughness: 0.35, clearcoat: 1 });
+  const pale = new THREE.MeshPhysicalMaterial({ color: 0x9a6c8c, roughness: 0.35, clearcoat: 1 });
   [skin, pale].forEach(m => m.onBeforeCompile = shader => {   // tentacles ripple on the GPU
     shader.uniforms.uTime = time;
     shader.vertexShader = 'uniform float uTime;\n' + shader.vertexShader.replace('#include <begin_vertex>',

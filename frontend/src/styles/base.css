@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;800&display=swap');
-:root{--black:#070204;--wine:#3a0716;--burgundy:#800f32;--neon:#ff2d63;--text:#fff1f4;--muted:#bfa3aa;color-scheme:dark}
+:root{--black:#040914;--wine:#0b2236;--burgundy:#1d5573;--neon:#5fd4ff;--text:#eef8ff;--muted:#a9c2d4;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;color:var(--text);font-family:Manrope,sans-serif;background:radial-gradient(ellipse at 75% 5%,var(--wine),transparent 55%),var(--black)}
+body{margin:0;color:var(--text);font-family:Manrope,sans-serif;background:var(--black)}
 nav,header,main{max-width:1200px;margin:auto;padding:24px}
 nav{display:flex;justify-content:space-between}a{color:inherit}
 h1,h2,nav strong{font-family:Unbounded,sans-serif}
 h1{font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.12;margin:0}em{font-style:normal;color:var(--neon)}
-header{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:600px}
+header{min-height:92vh;padding-top:6vh;text-shadow:0 2px 16px #000}header>div:first-child{max-width:520px}
 header p{color:var(--muted);max-width:44ch;line-height:1.7}small{display:block;color:var(--muted);margin-top:14px}
-.kraken{height:560px;min-width:0}
-.download{display:inline-flex;gap:10px;align-items:center;padding:17px 28px;border-radius:12px;font-weight:800;text-decoration:none;background:linear-gradient(135deg,var(--neon),var(--burgundy));box-shadow:0 6px 0 var(--wine),0 0 40px #ff2d6355}
+.kraken{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.download{display:inline-flex;gap:10px;align-items:center;padding:17px 28px;border-radius:12px;font-weight:800;text-decoration:none;background:linear-gradient(135deg,var(--neon),var(--burgundy));box-shadow:0 6px 0 var(--wine),0 0 40px #5fd4ff55}
 .download:active{transform:translateY(4px)}.off{filter:grayscale(.6)}
-@media(max-width:800px){header{grid-template-columns:1fr}.kraken{height:380px}}
+@media(max-width:800px){header{min-height:100vh}}
