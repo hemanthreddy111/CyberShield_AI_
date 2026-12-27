@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;600;800&display=swap');
-:root{--black:#040914;--wine:#0b2236;--burgundy:#1d5573;--neon:#5fd4ff;--text:#eef8ff;--muted:#a9c2d4;color-scheme:dark}
+:root{--black:#030a1e;--wine:#0b2236;--burgundy:#1d5573;--neon:#5fd4ff;--text:#eef8ff;--muted:#a9c2d4;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;color:var(--text);font-family:Manrope,sans-serif;background:var(--black)}
 nav,header,main{max-width:1200px;margin:auto;padding:24px}

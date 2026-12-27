@@ -1,0 +1,11 @@
+.sea{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#030a1e}
+.sea video{position:absolute}
+.jelly{mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+.one{height:75vh;right:-4vw;top:-8vh;animation:drift 18s ease-in-out infinite alternate}
+.two{height:55vh;left:-6vw;bottom:-4vh;transform:scaleX(-1);animation:float 23s ease-in-out infinite alternate}
+.three{height:38vh;left:38vw;top:-4vh;opacity:.7;animation:drift 27s ease-in-out infinite alternate-reverse}
+.octopus{width:min(88vh,62vw);right:6vw;bottom:2vh;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{translate:-4vw 5vh}}
+@keyframes float{to{translate:5vw -9vh}}
+@media(max-width:800px){.octopus{width:110vw;right:-5vw;bottom:0}.three{display:none}}
+@media(prefers-reduced-motion:reduce){.sea video{animation:none}}
